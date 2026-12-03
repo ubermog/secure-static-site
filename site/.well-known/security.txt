@@ -1,0 +1,4 @@
+Contact: https://github.com/ubermog/secure-static-site/security/advisories/new
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://fuge-und-furnier.pages.dev/.well-known/security.txt

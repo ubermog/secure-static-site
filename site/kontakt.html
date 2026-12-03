@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt: Fuge & Furnier (Demo)</title>
+  <meta name="description" content="Anfrage an die fiktive Tischlerei Fuge & Furnier. Das Formular funktioniert ohne JavaScript.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://fuge-und-furnier.pages.dev/kontakt">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/Outfit-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <aside class="demo-notice" aria-label="Hinweis zur Demo">
+    <p class="wrap"><strong>Demo:</strong> Fuge &amp; Furnier ist ein ausgedachter Betrieb. Die Seite ist eine Arbeitsprobe, <a href="https://github.com/ubermog/secure-static-site">Quellcode auf GitHub</a>.</p>
+  </aside>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 4h14l-4 11h-6z"/><path fill="currentColor" d="M3 15h26v13H3z"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 4h6l4 11M29 4h-6l-4 11"/></svg><span>Fuge &amp; Furnier</span></a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul>
+        <li><a href="/#leistungen">Leistungen</a></li>
+        <li><a href="/#ablauf">Ablauf</a></li>
+        <li><a href="/#werkstatt">Werkstatt</a></li>
+        <li><a href="/kontakt" aria-current="page">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="inhalt" class="page">
+    <div class="wrap contact-grid">
+      <div>
+        <h1>Anfrage stellen</h1>
+        <p class="section-intro">Beschreiben Sie kurz, was Sie vorhaben. Wir antworten innerhalb von zwei Werktagen.</p>
+        <form method="post" action="/api/contact">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="email">E-Mail-Adresse</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+          </div>
+          <div class="field">
+            <label for="message">Ihr Vorhaben</label>
+            <span class="hint" id="message-hint">Mindestens 10 Zeichen. Maße und Ort helfen uns beim Einschätzen.</span>
+            <textarea id="message" name="message" required minlength="10" maxlength="5000" aria-describedby="message-hint"></textarea>
+          </div>
+          <div class="trap" aria-hidden="true">
+            <label for="website">Bitte leer lassen</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="hint">Alle Felder sind Pflichtfelder. Was mit Ihren Angaben passiert, steht in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+          <div>
+            <button class="button" type="submit">Anfrage senden</button>
+          </div>
+        </form>
+      </div>
+      <aside class="aside-box" aria-labelledby="direkt-title">
+        <h2 id="direkt-title">Lieber direkt?</h2>
+        <p>Schreiben Sie an <a href="mailto:werkstatt@example.com">werkstatt@example.com</a>. Die Adresse ist ein Platzhalter, wie alles an diesem Betrieb.</p>
+        <p class="hint">Dieses Formular ist eine Demo. Es prüft Ihre Eingaben auf dem Server, verschickt aber keine E-Mail.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Fuge &amp; Furnier, Tischlerei (fiktiv)</p>
+      <ul>
+        <li><a href="/impressum">Impressum</a></li>
+        <li><a href="/datenschutz">Datenschutz</a></li>
+        <li><a href="https://github.com/ubermog/secure-static-site">Quellcode</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

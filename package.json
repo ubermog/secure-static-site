@@ -1,0 +1,30 @@
+{
+  "name": "secure-static-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo website for a fictional joinery: static, no JavaScript, MDN Observatory A+, WCAG 2.2 AA, contact form via a Cloudflare Pages Function with its own SMTP client. Every claim is checked in CI.",
+  "license": "MIT",
+  "author": "Dominik Reydt",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ubermog/secure-static-site"
+  },
+  "scripts": {
+    "dev": "tsx tests/e2e/server.ts",
+    "check:site": "tsx scripts/check-site.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run check:site && npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.62.1",
+    "@types/node": "22.20.1",
+    "playwright-core": "1.62.1",
+    "tsx": "4.23.1",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

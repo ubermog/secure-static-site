@@ -4,6 +4,10 @@ A demo website for **Fuge & Furnier**, a joinery that does not exist. It shows h
 business websites: fast, private and usable by everyone, without a framework or client-side
 JavaScript. Every claim below is checked automatically in CI, not just asserted.
 
+**Live demo: [fuge-und-furnier.pages.dev](https://fuge-und-furnier.pages.dev)** ·
+MDN HTTP Observatory: **A+, 145 points, 12/12 tests**
+([scan](https://developer.mozilla.org/en-US/observatory/analyze?host=fuge-und-furnier.pages.dev), 3 December 2026)
+
 | | | Checked by |
 |---|---|---|
 | **Security** | Strict CSP without `unsafe-*`, inline JSON-LD allowed by SHA-256 hash, HSTS preload, COOP/CORP, Permissions-Policy, `security.txt`. Built for MDN HTTP Observatory **A+** | `scripts/site-check.ts` + E2E header test |
@@ -63,7 +67,9 @@ exactly what the CSP blocks; a CSP violation shows up as a console error and fai
 
 ## Deploy (Cloudflare Pages)
 
-- Build command: none. Output directory: `site`. The `functions/` folder is picked up automatically.
+- `npx wrangler pages deploy` uses [`wrangler.toml`](wrangler.toml): output directory `site`,
+  `functions/` is bundled automatically, `DEMO_MODE=1` is set there for the public demo.
+- In a Git-connected project: no build command, output directory `site`.
 - Environment: `DEMO_MODE=1` for a demo. For real mail set `SMTP_HOST`, `SMTP_PORT` (default 465),
   `SMTP_USER`, `SMTP_PASS` (as a secret) and `CONTACT_TO`. Optional: `ALLOWED_ORIGINS`.
 - Add a rate limit on `/api/contact` in the Cloudflare dashboard (WAF → Rate limiting rules).

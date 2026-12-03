@@ -1,0 +1,8 @@
+# Cloudflare Pages: `npx wrangler pages deploy` uses this file.
+name = "fuge-und-furnier"
+pages_build_output_dir = "./site"
+compatibility_date = "2026-11-01"
+
+# The public demo validates the form but never sends mail.
+[vars]
+DEMO_MODE = "1"
